@@ -30,13 +30,10 @@
     let body={}; if(c.body){try{body=JSON.parse(c.body);}catch(_){}}
     body.sessionToken=s.sessionToken; body.email=s.email; c.body=JSON.stringify(body);
     const res=await fetch(url,c);
-    if (res.status === 401 || res.status === 403) {
-    console.error(
-        'API authorization failed',
-        res.status
-    );
-
-    throw new Error('api_authorization_failed');
+    if(res.status===401||res.status===403){
+    clearSession();
+    location.replace('index.html');
+    throw new Error('session_expired');
 }
     return res;
   }
