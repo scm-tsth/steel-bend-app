@@ -37,7 +37,7 @@
     );
 
     throw new Error('api_authorization_failed');
-}}
+}
     return res;
   }
   window.SteelSecurity={readSession,saveSession,clearSession,requireSession,secureFetch};
