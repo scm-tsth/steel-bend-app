@@ -279,30 +279,48 @@ function showMenu(session){
 }
 
 function setAnnouncementGate(state){
-  const menu=document.getElementById('menuView');
-  const gate=document.getElementById('announcementGate');
-  const title=document.getElementById('announcementGateTitle');
-  const detail=document.getElementById('announcementGateText');
-  const checking=state!=='ready';
-  const cards=menu.querySelector('.cards');
-  const signout=menu.querySelector('.signout');
-  menu.classList.toggle('announcement-checking',checking);
-  menu.setAttribute('aria-busy',checking?'true':'false');
-  if(checking){
-    cards.setAttribute('inert','');
-    signout.setAttribute('inert','');
-  }else{
-    cards.removeAttribute('inert');
-    signout.removeAttribute('inert');
-  }
-  gate.className='announcement-gate'+(state==='ready'?' ready':state==='error'?' error':'');
-  if(state==='error'){
-    title.textContent='ยังตรวจสอบประกาศไม่สำเร็จ';
-    detail.textContent='เพื่อป้องกันการพลาดข้อความสำคัญ กรุณาลองโหลดอีกครั้ง';
-  }else{
-    title.textContent='กำลังตรวจสอบประกาศ';
-    detail.textContent='กรุณารอสักครู่ก่อนเข้าใช้งานระบบ';
-  }
+
+ const menu=document.getElementById('menuView');
+ const gate=document.getElementById('announcementGate');
+ const title=document.getElementById('announcementGateTitle');
+ const detail=document.getElementById('announcementGateText');
+
+ // Lock menu only while loading
+ const checking=state==='loading';
+
+ const cards=menu.querySelector('.cards');
+ const signout=menu.querySelector('.signout');
+
+ menu.classList.toggle('announcement-checking',checking);
+ menu.setAttribute('aria-busy',checking?'true':'false');
+
+ if(checking){
+
+  cards.setAttribute('inert','');
+  signout.setAttribute('inert','');
+
+ }else{
+
+  cards.removeAttribute('inert');
+  signout.removeAttribute('inert');
+
+ }
+
+ gate.className='announcement-gate'+
+  (state==='ready'?' ready':state==='error'?' error':'');
+
+ if(state==='error'){
+
+  title.textContent='ไม่สามารถโหลดประกาศได้';
+  detail.textContent='สามารถใช้งานระบบได้ตามปกติ หรือกดลองอีกครั้งเพื่อโหลดประกาศ';
+
+ }else{
+
+  title.textContent='กำลังตรวจสอบประกาศ';
+  detail.textContent='กรุณารอสักครู่ก่อนเข้าใช้งานระบบ';
+
+ }
+
 }
 
 function decodeAnnouncement(data){
